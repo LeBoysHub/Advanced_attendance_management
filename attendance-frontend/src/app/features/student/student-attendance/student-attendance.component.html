@@ -1,0 +1,44 @@
+<p-table [value]="activeSessions">
+  <ng-template pTemplate="header">
+      <tr>
+          <th>Subject</th>
+          <th>Day</th>
+          <th>Periods</th>
+          <th>Time Left</th> 
+          <th>Actions</th>
+      </tr>
+  </ng-template>
+
+  <ng-template pTemplate="body" let-session>
+      <tr>
+          <td>{{ session.subject_name }}</td>
+          <td>{{ session.day }}</td>
+          <td>{{ session.periods?.join(', ') || 'N/A' }}</td>
+          <td>
+            <span *ngIf="session.remainingTime">
+              ⏳ {{ session.remainingTime }}
+            </span>
+            <span *ngIf="session.remainingTime === '0:00'" style="color: red;">
+              ❌ Expired
+            </span>
+        </td>
+        
+          <td>
+              <button *ngIf="!session.marked" pButton 
+                  label="Mark Attendance" class="p-button-success" 
+                  (click)="markAttendance(session)">
+              </button>
+              <span *ngIf="session.marked" class="attendance-marked">
+                  ✅ Attendance Marked
+              </span>
+          </td>
+      </tr>
+  </ng-template>
+</p-table>
+
+
+<!-- ✅ Capture Face UI -->
+<div *ngIf="capturingFace" class="capture-box">
+  <h3>🔵 Please Look at the Camera</h3>
+  <video id="faceVideo" autoplay></video>
+</div>

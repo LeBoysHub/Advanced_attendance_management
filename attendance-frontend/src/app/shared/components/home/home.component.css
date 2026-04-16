@@ -1,0 +1,473 @@
+/* General Styling */
+
+.home-sticky-header{
+    width: 100%;
+    position: fixed;
+    padding: 0;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: var(--box-shadow);
+    margin:0;
+    
+}
+.proj-title{
+    /* margin:var(--margin-small); */
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--secondary-opp-color);
+}
+.nav-links a{
+    width: 120px;
+    margin: 0 var(--margin-small);
+    background: none;
+    text-align: center;
+    color: white;
+    border-left: 10px solid wheat;
+    border-right:2px solid wheat;
+    border-top: none;
+    border-bottom: none;   
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 1s ease;
+    font-weight: bold;
+}
+.nav-links a:hover {
+    background-color: blue;
+    color: white;
+    border-left: 10px solid white;
+    border-right:2px solid white;
+    border-top: none;
+    border-bottom: none;   
+    transition: background-color 3s ease;
+}
+
+/* Mobile menu styles */
+.mobile-menu {
+    display: none; /* Hide by default */
+    flex-direction: column;
+    background: var(--primary-color);
+    color: white;
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 65px; /* Adjust based on your toolbar height */
+    width: 100%;
+    padding: 0.5rem 1rem;
+}
+
+.mobile-menu a {
+    padding: 0.5rem 1rem;
+    text-align: center;
+    color: white;
+    font-size: 1rem;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    font-weight: bold;
+}
+
+.mobile-menu button {
+    font-weight: bold;
+}
+
+/* Media query for mobile devices */
+@media (max-width: 768px) {
+    .proj-title span{
+        font-size: var(--font-medium);
+    }
+    .nav-links {
+        display: none; /* Hide desktop links */
+    }
+
+    .mobile-menu {
+        display: flex; /* Show mobile menu */
+        box-shadow: 0 2px 50px 50px rgba(0, 0, 0, 0.2);
+        animation: zoomIn 0.5s ease;
+        flex-direction: row;
+        justify-content: space-between;
+        top: 50;
+        z-index: 1000;
+    }
+
+    .mobile-menu-button {
+        margin:0 1rem;
+        color:wheat;
+        border:3px solid wheat;
+        display: block; /* Show mobile menu button */
+    }
+    .mobile-menu-button i{
+        font-size: 1.2rem;
+        padding:0;
+    }
+}
+
+/* Ensure the toolbar is responsive */
+@media (min-width: 769px) {
+    .mobile-menu-button {
+        display: none; /* Hide mobile menu button on larger screens */
+    }
+
+    .nav-links {
+        display: flex; /* Show desktop links */
+    }
+}
+
+.overlayheading {
+    position: absolute;
+    top: 180px;
+    left: 50px;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    text-transform: uppercase;
+    animation: slideLeft 2.5s ease;
+    padding: 1rem;
+    border-radius: 10%;
+}
+
+/* Hero Section */
+.hero-section {
+    height: 100vh;
+    background-image: url('../../../../assets/homebg.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    color: white;
+    animation: fadeIn 1s ease;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.151);
+    margin-left: 5rem;
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    animation: zoomIn 1s ease;
+}
+
+@media (max-width: 768px) {
+    .overlayheading {
+        margin: 0 1rem;
+        top: 100px;
+        left: 10px;
+        font-size:var(--font-medium); ;
+    }
+
+    .overlay {
+        margin: 0 1rem;
+    }
+    #home h2{
+        font-size: var(--font-medium);
+    }
+    #home h1 {
+        font-size: var(--font-large);
+    }
+    #home p{
+        font-size: var(--font-medium);
+    }
+
+}
+
+.hero-section h1 {
+    font-size: var(--font-large-x);
+    margin-bottom: 1.25rem;
+    animation: slideDown 1s ease;
+}
+
+.hero-section p {
+    font-size: 1.2rem;
+    margin-bottom: 1.875rem;
+}
+
+.hero-buttons button {
+    margin: 0.625rem;
+    animation: fadeInUp 1.5s ease;
+}
+
+.hero-buttons button:last-child {
+    background-color: var(--secondary-color);
+    color: white;
+    border: 1px solid var(--secondary-color);
+}
+
+.hero-buttons button:hover {
+    transform: scale(1.05);
+}
+
+/* About Section */
+.about-section {
+    padding: 3.75rem 1.25rem;
+    background-color: var(--background-color);
+    text-align: center;
+    animation: fadeIn 1s ease;
+}
+
+.about-section h2 {
+    font-size: 2.5rem;
+    color: var(--heading-color);
+    margin-bottom: 1.25rem;
+}
+
+.about-section p {
+    max-width: 50rem;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+/* Features Section */
+.features-section {
+    padding: 2rem 1rem;
+    background: var(--secondary-color);
+    text-align: center;
+}
+
+.features-section h2 {
+    margin: 2rem var(--margin-large);
+    color: black;
+    font-size: var(--font-large-x);
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(250px, 1fr));
+    gap: var(--base-margin);
+}
+
+@media (max-width: 1024px) {
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.feature-icon {
+    font-size: var(--margin-large);
+    margin: 0 var(--base-margin);
+    border-radius: var(--border-radius);
+    box-shadow: 10px 10px 10px 10px rgba(28, 28, 238, 0.603);
+    width: 75%;
+    height: 250px;
+}
+
+.feature-icon:hover {
+    transform: scale(1.01);
+    transition: 0.3s ease;
+    box-shadow: 0 0.5rem 0.9375rem rgba(2, 77, 240, 0.925);
+}
+
+.feature-card p {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--secondary-opp-color);
+    margin-top: var(--base-margin);
+}
+
+/* Roles Section */
+.roles-section {
+    padding: calc(var(--base-padding) * 3);
+    background-color: var(--background-color);
+    text-align: center;
+}
+
+.roles-section h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: var(--base-margin);
+}
+
+.roles-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--base-margin);
+}
+
+.role-card {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    padding: var(--base-padding);
+    text-align: center;
+    width: 15.625rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.role-card:hover {
+    transform: translateY(-0.625rem);
+    box-shadow: var(--box-shadow);
+}
+
+/* Other Sections */
+.roles-section,
+.cta-section {
+    padding: 3.75rem 1.25rem;
+    text-align: center;
+}
+
+.cta-section {
+    background: var(--cta-gradient);
+    color: white;
+    animation: slideUp 1s ease;
+}
+
+.cta-section button:last-child {
+    margin-left: var(--base-margin);
+    background-color: var(--primary-color);
+    color: white;
+    border: 10px solid var(--primary-color);
+}
+
+.footer {
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    padding: 1.25rem;
+}
+
+.footer-links a {
+    color: white;
+    margin: 0 0.625rem;
+}
+
+/* /* Fullscreen overlay for the login section */
+.login-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+/* Popup box */
+.login-popup {
+    background: #fff;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    text-align: center;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Cards container */
+.login-cards {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+/* Individual login card */
+.card {
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    padding: 0.25rem;
+    border-radius: 10px;
+    background: var(--surface-card);
+    cursor: pointer;
+    box-shadow: var(--shadow-2);
+    border: 1px solid var(--surface-border);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    background: #c2c1c1;
+    box-shadow: var(--shadow-4);
+}
+
+/* PrimeIcons inside the card */
+.card i {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 0.8rem;
+}
+
+/* Card content */
+.card h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary-color);
+}
+
+/* Close button */
+.close-btn {
+    margin-top: 1.5rem;
+    width: 120px;
+    padding: 0.6rem;
+    font-size: 1rem;
+    border-radius: 6px;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .login-popup {
+        padding: 1rem; /* Reduce padding for smaller screens */
+        width: 95%; /* Make the popup take up more width */
+        max-width: none; /* Remove max-width to allow full width */
+        height: 90vh; /* Make the popup take up full height */
+    }
+
+    .login-cards {
+        flex-direction: column; /* Stack cards vertically */
+        align-items: center; /* Center align cards */
+        margin-top: 0.5rem; /* Adjust margin for better spacing */
+    }
+    .p-card-content{
+        /* background: blue; */
+        margin:-1.5rem 0;
+        padding: -1rem;
+    }
+    .card {
+        width: 90%; /* Make cards take up more width */
+        margin: -1.5rem 0.5rem; /* Add vertical margin for spacing */
+        height: auto;
+        /* background: red; */
+        padding:-1rem 0;
+    }
+
+    .card i {
+        font-size: 2.5rem; /* Reduce icon size for smaller screens */
+    }
+
+
+
+    .card p {
+        font-size: 0.85rem; /* Adjust paragraph size */
+    }
+
+    .close-btn {
+        width: 100%; /* Make close button full width */
+        padding: 0.5rem; /* Adjust padding */
+        font-size: 0.9rem; /* Adjust font size */
+    }
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

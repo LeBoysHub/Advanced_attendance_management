@@ -1,0 +1,156 @@
+<p-toolbar class="home-sticky-header"  [style]="{'background-color': 'var(--primary-color)', 'padding' : '0.5rem 2rem', 'margin-bottom' : 0}" >
+  <div class="p-toolbar-group-start proj-title">
+    <span>CRC Dashboard</span>
+  </div>
+  <div class="p-toolbar-group-end navbar-links">
+  </div>
+</p-toolbar>
+<div class="dashboard-container">
+  <!-- ✅ Sidebar Navigation -->
+  <div class="sidebar">
+    <p-menubar [model]="menuItems"></p-menubar>
+  </div>
+
+  <!-- ✅ Main Content Section -->
+  <div class="content">
+    <!-- ✅ Breadcrumb Navigation -->
+    <p-breadcrumb [model]="[{ label: activePage.charAt(0).toUpperCase() + activePage.slice(1) }]"></p-breadcrumb>
+
+    <!-- ✅ Home Section -->
+    <div *ngIf="activePage === 'home'" class="home-container">
+      <!-- ✅ Welcome & Profile Section -->
+      <div class="profile-section">
+        <div class="profile-avatar">
+          <p-avatar icon="fas fa-user" size="xlarge" styleClass="mr-2"></p-avatar>
+        </div>
+        <div class="profile-info">
+          <h2>Welcome, {{ crcProfile?.email }}</h2>
+          <p>Branch: {{ crcProfile?.branch }} </p> 
+          <p> Year: {{ crcProfile?.year }} | Semester: {{ crcProfile?.semester }}</p>
+          <p><i class="pi pi-clock"></i> Current Time: {{ currentTime }}</p>
+        </div>
+      </div>
+
+      <!-- ✅ Quick Action Buttons -->
+      <div class="quick-actions">
+        <p-button label="Manage Timetable" icon="pi pi-calendar" class="p-button-info" (click)="setActivePage('timetable')"></p-button>
+        <p-button label="View Attendance" icon="pi pi-check-square" class="p-button-success" (click)="setActivePage('attendance')"></p-button>
+        <p-button label="Notifications" icon="pi pi-bell" class="p-button-warning" (click)="setActivePage('notifications')"></p-button>
+      </div>
+
+      <!-- ✅ Live Updates & Widgets -->
+      <div class="dashboard-widgets">
+        <p-card class="widget">
+          <h3><i class="pi pi-calendar"></i> Today's Schedule</h3>
+          <p>View your classes scheduled for today.</p>
+        </p-card>
+        <p-card class="widget">
+          <h3><i class="pi pi-bell"></i> Recent Notifications</h3>
+          <p>Check latest updates from the administration.</p>
+        </p-card>
+      </div>
+    </div>
+
+    <div *ngIf="activePage === 'timetable'">
+      <app-crc-timetable></app-crc-timetable>
+    </div>
+
+    <div *ngIf="activePage === 'attendance'">
+      <app-students-report></app-students-report>
+     
+    </div>
+
+    <div *ngIf="activePage === 'notifications'">
+      <p-card>
+        <h3>Notifications</h3>
+        <!-- crc-dashboard.component.html -->
+
+      <div class="pending-requests">
+        <h2>Pending Device Re-Registration Requests</h2>
+
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th>Reason</th>
+              <th>Device</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let request of pendingRequests">
+              <td>{{ request.student_name }}</td>
+              <td>{{ request.reason }}</td>
+              <td>{{ request.new_device_info.device_name }}</td>
+              <td>
+                <button (click)="handleDeviceRequest(request.id, 'approved')" class="btn btn-success">
+                  Approve
+                </button>
+                <button (click)="handleDeviceRequest(request.id, 'rejected')" class="btn btn-danger">
+                  Reject
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+            <p-badge 
+        [value]="pendingCompletions.length" 
+        severity="info" 
+        *ngIf="pendingCompletions.length > 0"
+        >
+      </p-badge>
+
+      <!-- or inside a card -->
+
+      <p-card header="Pending Completion Requests" [ngStyle]="{'margin-top': '1rem', 'padding': '1rem', 'border': '1px solid var(--primary-color)', 'border-radius': '8px'}">
+        <p *ngIf="pendingCompletions.length === 0" style="text-align: center; color: var(--text-secondary-color); font-style: italic;">
+          No pending requests.
+        </p>
+
+        <ul *ngIf="pendingCompletions.length > 0" style="list-style-type: none; padding: 0;">
+          <li *ngFor="let req of pendingCompletions" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; padding: 0.5rem; border: 1px solid var(--secondary-color); border-radius: 4px;">
+            <span style="font-weight: bold; color: var(--text-primary-color);">
+              {{ req.subject_name }} - {{ req.faculty_name }}
+            </span>
+            <button pButton label="Approve" class="p-button-success" (click)="approveSubject(req.id)" style="margin-left: 1rem;"></button>
+          </li>
+        </ul>
+      </p-card>
+
+      
+
+              </p-card>
+    </div>
+
+    <div *ngIf="activePage === 'Upgrade'">
+      <button (click)="upgradeStudents()" [disabled]="isUpgrading" class="btn btn-success">
+        Upgrade My Students
+      </button>
+      
+      
+  </div>
+
+    <!-- ✅ Logout Confirmation -->
+    
+    <p-toast position="center" key="confirm" (onClose)="onReject()" >
+      <ng-template let-message pTemplate="message">
+        <div class="flex flex-column align-items-start" style="flex: 1">
+            <div class="flex align-items-center gap-2">
+                <i class="fas fa-user text-900"></i>
+                <span class="font-bold text-900">
+                  <h3>Confirm Logout</h3>
+                </span>
+            </div>
+            <div class="font-medium text-lg my-3 text-900">
+              <b>{{ message.detail }}</b>
+            </div>
+            <p-button label="Logout" class="p-button-danger" (click)="onConfirm()"></p-button>
+        </div>
+    </ng-template>
+      
+    </p-toast>
+
+   
+  </div>
+</div>

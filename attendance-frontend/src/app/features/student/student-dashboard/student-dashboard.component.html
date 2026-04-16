@@ -1,0 +1,197 @@
+
+<div class="dashboard-container">
+      <!-- Header -->
+      <div class="header text-center">
+          <div class="card profile" *ngIf="studentProfile">
+              <div class="profile-header">
+                  <div class="user-greeting">
+                      <p>Hello, {{ studentProfile.name }}</p>
+                      <img src="assets/prfl.jpg" alt="Profile" class="pp">
+                  </div>
+              </div>
+              
+              <div class="trip-selection">
+                  <div class="student-info">
+                      <h4>Roll No: {{ studentProfile.student_id }}</h4>
+                  </div>
+                  <div class="button-row">
+                      <button class="nav-button active">
+                          <span class="btn-icon">🎓</span>
+                          <span class="btn-text">{{ studentProfile.branch }}</span>
+                      </button>
+                      <button class="nav-button active">
+                          <span class="btn-icon">📚</span>
+                          <span class="btn-text">{{ studentProfile.year }}-{{ studentProfile.semester }}</span>
+                      </button>
+                      <button class="nav-button  logout " (click)="logout()" > 
+                          <span class="btn-icon">🚪</span>
+                          <span class="btn-text">Logout</span>
+                      </button>
+                  </div>
+              </div>
+            </div>
+           
+      </div>
+  
+      <!-- Dynamic Sections -->
+      <div *ngIf="activeSection === 'dashboard'">
+        <div class="card attendance">
+            <div class="badge-container" *ngIf="attendancePercentage">
+                <div
+                  class="badge-display"
+                  [ngStyle]="{ 'background-color': getAttendanceBadge(attendancePercentage).color }"
+                >
+                  {{ getAttendanceBadge(attendancePercentage).emoji }}
+                  <span class="badge-label">
+                    {{ getAttendanceBadge(attendancePercentage).label }}
+                  </span>
+                </div>
+            </div>
+
+            <div class="streak-container" *ngIf="attendanceStreak !== null">
+                <i class="fas fa-fire streak-icon"></i>
+                <span class="streak-text">🔥 Streak: {{ attendanceStreak }} day{{ attendanceStreak > 1 ? 's' : '' }}</span>
+            </div>
+              
+              
+            <div class="intro-section">
+                <h1>Welcome to Your Student Dashboard</h1>
+                <p>This page provides you with all the essential tools and information to manage your academic journey effectively. Here, you can:</p>
+                <ul>
+                    <li>Track your attendance and view subject-wise statistics.</li>
+                    <li>Access your public timetable for class schedules.</li>
+                    <li>Review detailed attendance reports for each subject.</li>
+                    <li>Stay updated with ongoing attendance sessions.</li>
+                </ul>
+                <p>Navigate through the sections using the bottom navigation bar to explore more features.</p>
+            </div>
+
+            <h3>Ongoing Attendance Session</h3>
+            <div *ngIf="isOnline">
+                <h3>🎯 Active Attendance Session</h3>
+                <div *ngIf="activeAttendanceSession; else noSession">
+                    <p><strong>Subject:</strong> {{ activeAttendanceSession.subject_name }}</p>
+                    <p><strong>Faculty:</strong> {{ activeAttendanceSession.faculty }}</p>
+                    <p><strong>Time Left:</strong> {{ sessionRemainingTime }}</p>
+                    <button (click)="setActiveSection('attendance')">Go to Attendance</button>
+                </div>
+                <ng-template #noSession>
+                    <p>🚀 No Active Attendance Sessions</p>
+                </ng-template>
+            </div>
+          <h2>Attendance Over view </h2>
+          <div *ngIf="chartsReady">
+            <h3>Subject-wise Attendance</h3>
+            <canvas #barChartCanvas></canvas>
+            <!-- <canvas #barCanvas ></canvas> -->
+          </div>
+          
+          <div *ngIf="chartsReady">
+            <h3>Overall Attendance</h3>
+            <!-- <canvas #pieCanvas></canvas> -->
+            <canvas #pieChartCanvas></canvas>
+          </div>
+          <p>Overall: <span class="percentage">{{ attendancePercentage }}%</span></p>
+        </div>
+      </div>      
+      <div *ngIf="activeSection === 'timetable'">
+        <div class="public-timetable-container">
+            <h2>Public Timetable</h2>
+            <div class="day-filter">
+                <label for="daySelect">Select Day:</label>
+                <p-dropdown 
+                    [options]="daysOfWeek" 
+                    [(ngModel)]="selectedDay" 
+                    (onChange)="filterTimetableByDay()" 
+                    placeholder="Select Day">
+                </p-dropdown>  </div>
+            <div class="table-responsive">
+                <table class="timetable-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Time</th>
+                            <th>Subject</th>
+                            <th>Faculty</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let entry of filteredTimetable">
+                            
+                            <td data-label="Time">{{ entry.time_slot }}</td>
+                            <td data-label="Subject">{{ getSubjectName(entry.subject_id) }}</td>
+                            <td data-label="Faculty">{{ getFacultyName(entry.faculty_id) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p *ngIf="filteredTimetable.length === 0" class="no-data">No timetable available for selected day.</p>
+        </div>
+    </div>
+  
+      <div *ngIf="activeSection === 'attendance'">
+          <app-student-attendance [studentId]="studentProfile.student_id"></app-student-attendance>
+      </div>
+
+        <div *ngIf="activeSection === 'reports'">
+            <p-card>
+                <h3>📌 Student Attendance Records</h3>
+                <div class="table-responsive">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Date\Subject</th>
+                                <th *ngFor="let subject of uniqueSubjects">{{ subject }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let row of attendanceTableData">
+                                <td>{{ row.date }}</td>
+                                <td *ngFor="let subject of uniqueSubjects">
+                                    <span *ngIf="row[subject] !== '-'">
+                                        <span *ngFor="let periodAttendance of row[subject].split('|')">
+                                            ({{ getPeriodNumber(periodAttendance) }}) = <b> {{ getAttendanceStatus(periodAttendance) }} </b> <br>
+                                        </span>
+                                    </span>
+                                    <span *ngIf="row[subject] === '-'">-</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p *ngIf="attendanceTableData.length === 0" class="no-data">No attendance records available.</p>
+                </div>
+            </p-card>            
+        </div>
+        
+      <!-- Bottom Navigation Bar -->
+      <div class="bottom-nav">
+          <button (click)="setActiveSection('dashboard')" 
+                  class="nav-btn" 
+                  [class.active]="activeSection === 'dashboard'" 
+                  aria-label="Dashboard">
+              <span class="btn-icon">🏠</span>
+              <span class="btn-text">Dashboard</span>
+          </button>
+          <button (click)="setActiveSection('timetable')" 
+                  class="nav-btn" 
+                  [class.active]="activeSection === 'timetable'" 
+                  aria-label="Timetable">
+              <span class="btn-icon">📅</span>
+              <span class="btn-text">Timetable</span>
+          </button>
+          <button (click)="setActiveSection('attendance')" 
+                  class="nav-btn" 
+                  [class.active]="activeSection === 'attendance'" 
+                  aria-label="Attendance">
+              <span class="btn-icon">📍</span>
+              <span class="btn-text">Attendance</span>
+          </button>
+          <button (click)="setActiveSection('reports')" 
+                  class="nav-btn" 
+                  [class.active]="activeSection === 'reports'" 
+                  aria-label="Reports">
+              <span class="btn-icon">📊</span>
+              <span class="btn-text">Reports</span>
+          </button>
+      </div>
+  </div>

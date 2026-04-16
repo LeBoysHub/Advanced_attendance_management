@@ -1,0 +1,130 @@
+<p-toolbar class="home-sticky-header" 
+[style] = "{'background-color':  'var(--primary-color)', 'padding' : 'var(--padding-small)' }"
+
+>                
+  <div class="p-toolbar-group-start proj-title">
+    <span>Advanced Attendance Management System</span>
+  </div>
+  <div class="p-toolbar-group-end navbar-links">
+    <div class="nav-links">
+      <a pButton label="Home" routerLink="/" fragment="home"></a>
+      <a pButton label="About" href="#about" fragment="about"></a>
+      <a pButton label="Features" href="#features" fragment="features"></a>
+      <a pButton label="Roles" href="#roles" fragment="roles"></a>
+      <a pButton label="Login" (click)="toggleLoginSection()"></a>
+    </div>
+    <button pButton class="p-button-rounded p-button-text mobile-menu-button" (click)="toggleMenu()"> <i class="fas fa-bars"></i> </button>
+  </div>
+</p-toolbar>
+
+<div class="mobile-menu" *ngIf="menuOpen">
+  <a pButton label="Home" routerLink="/" fragment="home" (click)="toggleMenu()"></a>
+  <a pButton label="About" href="#about" fragment="about" (click)="toggleMenu()"></a>
+  <a pButton label="Features" href="#features" fragment="features" (click)="toggleMenu()"></a>
+  <a pButton label="Roles" href="#roles" fragment="roles" (click)="toggleMenu()"></a>
+  <a pButton  label="Login" (click)="toggleLoginSection()" ></a>
+</div>
+
+<div class="login-overlay" *ngIf="showLoginSection">
+  <div class="login-popup">
+    <h2>Select Your Login Role</h2>
+    <div class="login-cards">
+
+      <div class="card flex justify-content-center">
+        <p-card header="Student Login"  (click)="navigateToLogin('student-auth')">
+          <div class="p-card-content">
+            <i class="fas fa-user" ></i>
+            <p> Access your Attendance and course Material </p>
+          </div>
+        </p-card>
+      </div>
+      <div class="card flex justify-content-center">
+        <p-card header="Teacher Login" (click)="navigateToLogin('teacher-auth')"> 
+          <div class="p-card-content">
+            <i class="fas fa-user-edit" ></i>
+            <p>Managa Attendance and class schedules.</p>
+          </div>
+        </p-card>
+      </div>
+      <div class="card flex justify-content-center">
+        <p-card header="CRC Login" (click)="navigateToLogin('crc-auth')">
+          <div class="p-card-content">
+            <i class="fas fa-shield" ></i>
+            <p>Oversee schedules and manage system settings.</p>
+          </div>
+        </p-card>
+      </div>
+    </div>
+   
+    
+    <button pButton label="Close" class="p-button-raised p-button-rounded close-btn" (click)="toggleLoginSection()"></button>
+  </div>
+</div>
+
+<!-- Hero Section -->
+<div class="hero-section" id="home">
+  <div class="overlayheading">
+    <h2>Streamlining Attendance Management with Technology</h2>
+  </div>
+  <div class="overlay">
+    <h1>Revolutionize Attendance Management</h1>
+    <p>Efficient tracking with GPS and Face Recognition</p>
+    <div class="hero-buttons">
+      <button pButton label="Get Started" class="p-button-raised p-button-accent"></button>
+      <button pButton label="Learn More" class="p-button-outlined p-button-primary"></button>
+    </div>
+  </div>
+</div>
+
+<!-- About the Project -->
+<section id="about" class="about-section">
+  <h2>About the Project</h2>
+  <p>
+    The Self Attendance Management System simplifies attendance tracking using GPS
+    and face recognition. Designed for educational institutions, it ensures accuracy,
+    transparency, and security for all stakeholders.
+  </p>
+</section>
+
+<!-- Features Section -->
+<section id="features" class="features-section">
+  <h2>Key Features</h2>
+  <div class="features-grid">
+    <div *ngFor="let feature of features" class="feature-card">
+      <img [src]="'../../../../assets/icons/' + feature.icon + '.png'" alt="{{ feature.title }}" class="feature-icon" />
+      <p>{{ feature.description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Roles Section -->
+<section id="roles" class="roles-section">
+  <h2>User Roles</h2>
+  <div class="roles-container">
+    <div *ngFor="let role of roles" class="role-card">
+      <i class="fas fa-{{ role.icon }}" style="font-size: 2em;"></i>
+      <h3>{{ role.name }}</h3>
+      <p>{{ role.description }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section id="cta" class="cta-section">
+  <h2>Start Managing Attendance Today!</h2>
+  <button pButton label="Sign Up" class="p-button-raised p-button-accent"></button>
+  <button pButton label="Contact Us" class="p-button-outlined p-button-primary"></button>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-content">
+    <span>© 2025 Self Attendance Management System</span>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#features">Features</a>
+      <a href="#roles">Roles</a>
+      <a href="#cta">Contact</a>
+    </div>
+  </div>
+</footer>
